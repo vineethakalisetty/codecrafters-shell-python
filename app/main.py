@@ -11,6 +11,24 @@ def find_executable(name):
             return file_path
     return None
 
+def is_single_quotes(text): 
+    text_list = text.split("'")
+    if "" in text_list:
+        text_list = [x for x in text_list if x != ""] 
+        len_text_list = len(text_list)
+        text_list = [s for s in text_list if s.strip()]
+        if len_text_list == len(text_list):
+            print("".join(text_list))
+        else:
+            print(" ".join(text_list))
+    else:
+        noquote_list = text.split(" ")
+        if "" in noquote_list:
+            noquote_list = [x for x in noquote_list if x != ""]     
+        print(" ".join(noquote_list))
+       
+
+
 def main():
     while True:
         command = input("$ ")
@@ -18,7 +36,8 @@ def main():
             break
         command_list = command.split(" ")
         if command_list[0] == "echo":
-            print(" ".join(command_list[1:]))
+            is_single_quotes(command[5:])
+            # print(" ".join(command_list[1:]))
         elif command_list[0] == "pwd":
             print(os.getcwd())
         elif command_list[0] == "cd":
