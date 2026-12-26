@@ -18,7 +18,7 @@ def main():
         if command == "exit":
             break
         try:
-            # using shlex module handle single and double quotes
+            # using shlex module handle single and double quotes and backslashes
             command_list = shlex.split(command)
         except ValueError:
             print("syntax error: unmatched quote")
